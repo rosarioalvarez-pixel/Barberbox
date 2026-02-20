@@ -28,7 +28,7 @@ body{
 .reveal{
   opacity:0;
   transform:translateY(40px);
-  transition:all 1s ease;
+  transition:1s ease;
 }
 .reveal.active{
   opacity:1;
@@ -45,13 +45,11 @@ nav{
   justify-content:center;
   z-index:1000;
 }
-
 nav img{
   height:60px;
   animation:glow 2s infinite alternate;
 }
 
-/* LOGO GLOW */
 @keyframes glow{
   from{filter:drop-shadow(0 0 5px #ff1e3c);}
   to{filter:drop-shadow(0 0 20px #ff1e3c);}
@@ -59,21 +57,37 @@ nav img{
 
 /* HERO */
 .hero{
+  position:relative;
   height:100vh;
-  background:url('https://iili.io/q3mPT9n.md.jpg');
-  background-size:115%;
-  background-position:center;
+  background:url('https://iili.io/q3mPT9n.md.jpg') center/115% no-repeat;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:0 20px;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('https://iili.io/q3mDYbt.th.png') center/cover no-repeat;
+  opacity:0.25;
+  z-index:1;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  z-index:2;
 }
 
 .hero-content{
-  background:rgba(0,0,0,0.30);
+  position:relative;
+  z-index:3;
   padding:60px;
-  border-radius:12px;
 }
 
 .hero img{
@@ -98,8 +112,8 @@ nav img{
   color:white;
   text-decoration:none;
   border-radius:6px;
-  transition:0.3s;
   font-weight:600;
+  transition:.3s;
 }
 .btn:hover{
   background:var(--rojo-neon);
@@ -124,7 +138,7 @@ nav img{
   max-width:600px;
   margin:auto;
   border-radius:12px;
-  box-shadow:0 0 25px rgba(255,0,0,0.3);
+  box-shadow:0 0 25px rgba(255,0,0,0.4);
 }
 .precio-box p{
   margin:12px 0;
@@ -172,7 +186,7 @@ button:hover{
   box-shadow:0 0 20px var(--rojo-neon);
 }
 
-/* WHATSAPP FLOAT */
+/* WHATSAPP */
 .whatsapp{
   position:fixed;
   bottom:20px;
@@ -216,7 +230,7 @@ footer a:hover{
 </nav>
 
 <section class="hero">
-  <div class="hero-content reveal">
+  <div class="hero-content">
     <img src="https://iili.io/q3mDYbt.md.png" alt="Logo BarberBox">
     <h2>ESTILO QUE IMPONE</h2>
     <a href="#turnos" class="btn">Reservar Turno</a>
@@ -247,7 +261,7 @@ footer a:hover{
     </select>
     <input type="date" name="fecha" required>
     <input type="time" name="hora" required>
-    <textarea name="mensaje" placeholder="Mensaje adicional (opcional)"></textarea>
+    <textarea name="mensaje" placeholder="Mensaje adicional"></textarea>
     <button type="submit">Enviar Reserva</button>
   </form>
 </section>
