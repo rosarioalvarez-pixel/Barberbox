@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BarberBox | Barbería en Don Torcuato</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --rojo:#c40018;
+  --rojo-neon:#ff1e3c;
+  --negro:#0d0d0d;
+  --gris:#1a1a1a;
+  --blanco:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:var(--negro);
+  color:var(--blanco);
+  scroll-behavior:smooth;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  width:100%;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(6px);
+  padding:15px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+nav h1{
+  font-family:'Bebas Neue', cursive;
+  font-size:28px;
+  letter-spacing:2px;
+  color:var(--rojo-neon);
+}
+
+nav a{
+  text-decoration:none;
+  color:white;
+  margin-left:20px;
+  font-size:14px;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:var(--rojo-neon);
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1400');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:0 20px;
+}
+
+.hero h2{
+  font-family:'Bebas Neue', cursive;
+  font-size:70px;
+  letter-spacing:4px;
+  color:var(--rojo-neon);
+  text-shadow:0 0 20px var(--rojo-neon);
+}
+
+.hero p{
+  margin-top:15px;
+  font-size:18px;
+  opacity:0.9;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:12px 28px;
+  background:var(--rojo);
+  color:white;
+  text-decoration:none;
+  border-radius:4px;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:var(--rojo-neon);
+  box-shadow:0 0 15px var(--rojo-neon);
+}
+
+/* SECCIONES */
+section{
+  padding:80px 8%;
+}
+
+.section-title{
+  font-family:'Bebas Neue', cursive;
+  font-size:42px;
+  margin-bottom:40px;
+  text-align:center;
+  color:var(--rojo-neon);
+}
+
+/* SERVICIOS */
+.servicios{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:var(--gris);
+  padding:30px;
+  border-radius:8px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 20px rgba(255,0,0,0.3);
+}
+
+.card h3{
+  font-family:'Bebas Neue', cursive;
+  font-size:28px;
+  margin-bottom:10px;
+  color:var(--rojo-neon);
+}
+
+/* CTA */
+.cta{
+  background:linear-gradient(90deg,var(--rojo),var(--rojo-neon));
+  text-align:center;
+  padding:60px 20px;
+}
+
+.cta h2{
+  font-family:'Bebas Neue', cursive;
+  font-size:40px;
+}
+
+.cta a{
+  background:black;
+  margin-top:20px;
+}
+
+/* FOOTER */
+footer{
+  background:black;
+  text-align:center;
+  padding:30px;
+  font-size:14px;
+  opacity:0.8;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h2{
+    font-size:45px;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>BARBER BOX</h1>
+  <div>
+    <a href="#servicios">Servicios</a>
+    <a href="#cursos">Cursos</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h2>ESTILO QUE IMPONE</h2>
+    <p>Barbería profesional en Don Torcuato · Lun a Sab 10hs a 21hs</p>
+    <a href="https://instagram.com/barber_box_" target="_blank" class="btn">Ver Instagram</a>
+  </div>
+</section>
+
+<section id="servicios">
+  <h2 class="section-title">Nuestros Servicios</h2>
+  <div class="servicios">
+    <div class="card">
+      <h3>Cortes</h3>
+      <p>Clásicos, modernos y personalizados según tu estilo.</p>
+    </div>
+    <div class="card">
+      <h3>Diseños</h3>
+      <p>Freestyle, líneas y arte urbano en tu corte.</p>
+    </div>
+    <div class="card">
+      <h3>Barba</h3>
+      <p>Perfilado, afeitado y cuidado profesional.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cursos">
+  <h2 class="section-title">Cursos de Barbería & Colorimetría</h2>
+  <p style="text-align:center; max-width:700px; margin:auto;">
+    Formate profesionalmente con nosotros. Aprendé desde cero o perfeccioná tu técnica con nuestro equipo.
+  </p>
+</section>
+
+<section class="cta">
+  <h2>¿Querés sumarte al equipo?</h2>
+  <a href="https://wa.me/5490000000000" target="_blank" class="btn">Enviar CV</a>
+</section>
+
+<section id="contacto">
+  <h2 class="section-title">Contacto</h2>
+  <p style="text-align:center;">
+    📍 Pasteur 1121, Don Torcuato, Buenos Aires<br>
+    📞 Lun a Sab · 10hs a 21hs
+  </p>
+</section>
+
+<footer>
+  © 2026 BarberBox · Todos los derechos reservados
+</footer>
+
+</body>
+</html>
