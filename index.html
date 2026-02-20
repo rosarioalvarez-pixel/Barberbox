@@ -24,35 +24,20 @@ body{
   scroll-behavior:smooth;
 }
 
-/* ANIMACIONES */
-.reveal{
-  opacity:0;
-  transform:translateY(40px);
-  transition:1s ease;
-}
-.reveal.active{
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* NAV */
-nav{
-  position:fixed;
-  width:100%;
-  background:black;
-  padding:15px 8%;
-  display:flex;
-  justify-content:center;
-  z-index:1000;
-}
-nav img{
-  height:60px;
-  animation:glow 2s infinite alternate;
-}
-
-@keyframes glow{
-  from{filter:drop-shadow(0 0 5px #ff1e3c);}
-  to{filter:drop-shadow(0 0 20px #ff1e3c);}
+/* ANIMACIÓN PULSO NEÓN */
+@keyframes neonPulse{
+  0%{
+    filter: drop-shadow(0 0 5px #ff1e3c)
+            drop-shadow(0 0 10px #ff1e3c);
+  }
+  50%{
+    filter: drop-shadow(0 0 20px #ff1e3c)
+            drop-shadow(0 0 40px #ff1e3c);
+  }
+  100%{
+    filter: drop-shadow(0 0 5px #ff1e3c)
+            drop-shadow(0 0 10px #ff1e3c);
+  }
 }
 
 /* HERO */
@@ -87,21 +72,21 @@ nav img{
 .hero-content{
   position:relative;
   z-index:3;
-  padding:60px;
+  padding:40px;
 }
 
 .hero img{
-  width:220px;
-  margin-bottom:25px;
-  animation:glow 2s infinite alternate;
+  width:230px;
+  margin-bottom:30px;
+  animation:neonPulse 2s infinite ease-in-out;
 }
 
 .hero h2{
   font-family:'Bebas Neue', cursive;
   font-size:60px;
   letter-spacing:4px;
-  color:var(--rojo-neon);
-  text-shadow:0 0 25px var(--rojo-neon);
+  color:#ff2e4d;
+  text-shadow:0 0 15px #ff1e3c, 0 0 35px #ff1e3c;
 }
 
 .btn{
@@ -142,7 +127,6 @@ nav img{
 }
 .precio-box p{
   margin:12px 0;
-  font-size:16px;
 }
 
 /* FORM */
@@ -186,18 +170,19 @@ button:hover{
   box-shadow:0 0 20px var(--rojo-neon);
 }
 
-/* WHATSAPP */
+/* WHATSAPP MÁS CHICO */
 .whatsapp{
   position:fixed;
-  bottom:20px;
-  right:20px;
+  bottom:15px;
+  right:15px;
   background:#25D366;
   color:white;
-  padding:15px 18px;
-  border-radius:50px;
+  padding:10px 14px;
+  border-radius:30px;
+  font-size:13px;
   font-weight:600;
   text-decoration:none;
-  box-shadow:0 0 15px rgba(0,0,0,0.4);
+  box-shadow:0 0 10px rgba(0,0,0,0.4);
   z-index:999;
 }
 
@@ -219,15 +204,11 @@ footer a:hover{
 @media(max-width:768px){
   .hero{background-size:135%;}
   .hero h2{font-size:40px;}
-  .hero img{width:170px;}
+  .hero img{width:180px;}
 }
 </style>
 </head>
 <body>
-
-<nav>
-  <img src="https://iili.io/q3mDYbt.md.png" alt="Logo BarberBox">
-</nav>
 
 <section class="hero">
   <div class="hero-content">
@@ -237,7 +218,7 @@ footer a:hover{
   </div>
 </section>
 
-<section id="precios" class="reveal">
+<section id="precios">
   <h2>Lista de Precios</h2>
   <div class="precio-box">
     <p><strong>Corte:</strong> $8.000</p>
@@ -247,7 +228,7 @@ footer a:hover{
   </div>
 </section>
 
-<section id="turnos" class="reveal">
+<section id="turnos">
   <h2 class="section-title">Reservá tu Turno</h2>
   <form action="https://formsubmit.co/tuemail@gmail.com" method="POST">
     <input type="text" name="nombre" placeholder="Nombre completo" required>
@@ -273,18 +254,6 @@ footer a:hover{
   Creado y diseñado por 
   <a href="https://r-a-studio-nup2.onrender.com/" target="_blank">R.A Studio</a>
 </footer>
-
-<script>
-window.addEventListener("scroll", function() {
-  document.querySelectorAll(".reveal").forEach(function(el){
-    let position = el.getBoundingClientRect().top;
-    let windowHeight = window.innerHeight;
-    if(position < windowHeight - 100){
-      el.classList.add("active");
-    }
-  });
-});
-</script>
 
 </body>
 </html>
