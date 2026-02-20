@@ -8,6 +8,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
+  /* ===== BAJAR INTENSIDAD NEON "ESTILO QUE IMPONE" ===== */
+
+.hero h1,
+.hero-title {
+  color: #ff2a2a !important;
+  text-shadow:
+    0 0 4px rgba(255, 0, 0, 0.55),
+    0 0 8px rgba(255, 0, 0, 0.35),
+    0 0 16px rgba(255, 0, 0, 0.2) !important;
+
+  animation: neonSoftPulse 3s ease-in-out infinite !important;
+}
+
+@keyframes neonSoftPulse {
+  0% {
+    text-shadow:
+      0 0 4px rgba(255, 0, 0, 0.55),
+      0 0 8px rgba(255, 0, 0, 0.35),
+      0 0 16px rgba(255, 0, 0, 0.2);
+  }
+  50% {
+    text-shadow:
+      0 0 6px rgba(255, 0, 0, 0.65),
+      0 0 12px rgba(255, 0, 0, 0.4),
+      0 0 20px rgba(255, 0, 0, 0.25);
+  }
+  100% {
+    text-shadow:
+      0 0 4px rgba(255, 0, 0, 0.55),
+      0 0 8px rgba(255, 0, 0, 0.35),
+      0 0 16px rgba(255, 0, 0, 0.2);
+  }
+}
 :root{
   --rojo:#c40018;
   --rojo-neon:#ff1e3c;
