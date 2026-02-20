@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BarberBox | Barbería en Don Torcuato</title>
+<title>BarberBox | Barbería</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
@@ -12,7 +12,7 @@
   --rojo:#c40018;
   --rojo-neon:#ff1e3c;
   --negro:#0d0d0d;
-  --gris:#1a1a1a;
+  --gris:#141414;
   --blanco:#ffffff;
 }
 
@@ -25,7 +25,7 @@
 body{
   font-family:'Poppins', sans-serif;
   background:var(--negro);
-  color:var(--blanco);
+  color:white;
 }
 
 /* NAV */
@@ -35,21 +35,23 @@ nav{
   background:black;
   padding:15px 8%;
   display:flex;
-  justify-content:space-between;
+  justify-content:center;
   align-items:center;
   z-index:1000;
 }
 
 nav img{
-  height:50px;
+  height:60px;
+  display:block;
 }
 
 /* HERO */
 .hero{
   height:100vh;
   background:url('https://iili.io/q3mPT9n.md.jpg');
-  background-size:cover;
+  background-size:115%;
   background-position:center;
+  background-repeat:no-repeat;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -58,15 +60,15 @@ nav img{
 }
 
 .hero-content{
-  background:rgba(0,0,0,0.65);
-  padding:40px;
-  border-radius:10px;
+  background:rgba(0,0,0,0.30);
+  padding:60px;
+  border-radius:12px;
 }
 
 .hero img{
-  width:180px;
+  width:220px;
   display:block;
-  margin:0 auto 20px auto;
+  margin:0 auto 25px auto;
 }
 
 .hero h2{
@@ -74,28 +76,29 @@ nav img{
   font-size:60px;
   letter-spacing:4px;
   color:var(--rojo-neon);
-  text-shadow:0 0 20px var(--rojo-neon);
+  text-shadow:0 0 25px var(--rojo-neon);
 }
 
 .btn{
   display:inline-block;
-  margin-top:25px;
-  padding:12px 28px;
+  margin-top:30px;
+  padding:14px 32px;
   background:var(--rojo);
   color:white;
   text-decoration:none;
-  border-radius:4px;
+  border-radius:6px;
   transition:0.3s;
+  font-weight:600;
 }
 
 .btn:hover{
   background:var(--rojo-neon);
-  box-shadow:0 0 15px var(--rojo-neon);
+  box-shadow:0 0 20px var(--rojo-neon);
 }
 
 /* FORMULARIO */
 #turnos{
-  padding:80px 8%;
+  padding:100px 8%;
   background:var(--gris);
 }
 
@@ -112,14 +115,14 @@ form{
   margin:auto;
   display:flex;
   flex-direction:column;
-  gap:15px;
+  gap:18px;
 }
 
 input, select, textarea{
-  padding:12px;
+  padding:14px;
   border:none;
-  border-radius:5px;
-  background:#111;
+  border-radius:6px;
+  background:#0e0e0e;
   color:white;
   font-size:14px;
 }
@@ -129,36 +132,50 @@ input:focus, select:focus, textarea:focus{
 }
 
 button{
-  padding:14px;
+  padding:15px;
   background:var(--rojo);
   color:white;
   border:none;
   font-size:16px;
   cursor:pointer;
-  border-radius:5px;
+  border-radius:6px;
   transition:0.3s;
 }
 
 button:hover{
   background:var(--rojo-neon);
-  box-shadow:0 0 15px var(--rojo-neon);
+  box-shadow:0 0 20px var(--rojo-neon);
 }
 
 /* FOOTER */
 footer{
   background:black;
   text-align:center;
-  padding:30px;
+  padding:35px 20px;
   font-size:14px;
+}
+
+footer a{
+  color:var(--rojo-neon);
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+footer a:hover{
+  text-shadow:0 0 10px var(--rojo-neon);
 }
 
 /* RESPONSIVE */
 @media(max-width:768px){
+  .hero{
+    background-size:135%;
+  }
   .hero h2{
     font-size:40px;
   }
   .hero img{
-    width:140px;
+    width:170px;
   }
 }
 </style>
@@ -166,12 +183,12 @@ footer{
 <body>
 
 <nav>
-  <img src="https://iili.io/q3mies4.md.jpg" alt="Logo BarberBox">
+  <img src="https://iili.io/q3mDYbt.md.png" alt="Logo BarberBox">
 </nav>
 
 <section class="hero">
   <div class="hero-content">
-    <img src="https://iili.io/q3mies4.md.jpg" alt="Logo BarberBox">
+    <img src="https://iili.io/q3mDYbt.md.png" alt="Logo BarberBox">
     <h2>ESTILO QUE IMPONE</h2>
     <a href="#turnos" class="btn">Reservar Turno</a>
   </div>
@@ -182,7 +199,6 @@ footer{
   <form action="https://formsubmit.co/tuemail@gmail.com" method="POST">
     
     <input type="text" name="nombre" placeholder="Nombre completo" required>
-    
     <input type="tel" name="telefono" placeholder="Teléfono" required>
     
     <select name="servicio" required>
@@ -194,7 +210,6 @@ footer{
     </select>
     
     <input type="date" name="fecha" required>
-    
     <input type="time" name="hora" required>
     
     <textarea name="mensaje" placeholder="Mensaje adicional (opcional)"></textarea>
@@ -204,7 +219,11 @@ footer{
 </section>
 
 <footer>
-  © 2026 BarberBox · Don Torcuato · Lun a Sab 10hs a 21hs
+  © 2026 BarberBox · Don Torcuato · Lun a Sab 10hs a 21hs <br><br>
+  Creado y diseñado por 
+  <a href="https://r-a-studio-nup2.onrender.com/" target="_blank">
+    R.A Studio
+  </a>
 </footer>
 
 </body>
